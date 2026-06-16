@@ -1,0 +1,62 @@
+<header class="hero hero-inicio text-white text-center" style="--hero-img: url('assets/img/estrategia.jpg');">
+  <div class="container py-5">
+    <p class="etiqueta-hero mb-3">Ludoteca Central</p>
+    <h1 class="display-5 fw-bold">Ludoteca Central en Angular</h1>
+    <p class="lead mx-auto">Migración del proyecto de Semana 3 hacia una aplicación modular con componentes, rutas, TypeScript, servicios y directivas.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+      <a class="btn btn-warning btn-lg" routerLink="/catalogo">Ver catálogo</a>
+      <a class="btn btn-outline-light btn-lg" routerLink="/registro" *ngIf="!auth.logueado">Crear cuenta</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="container py-5 text-center">
+    <h2 class="titulo-seccion">Integrando Angular al FrontEnd</h2>
+    <p class="texto-intro mx-auto">Esta versión mantiene la temática original de juegos de mesa trabajada en las semanas 1, 2 y 3, pero ahora cada vista se organiza como componente Angular. La navegación usa rutas, el catálogo se muestra con ngFor, los formularios usan ngModel y las secciones privadas se controlan con ngIf y roles.</p>
+    <div class="alert alert-info mt-4" role="alert">
+      <strong>Usuarios demo:</strong> admin@ludoteca.cl / Admin123* · cliente@ludoteca.cl / Cliente123*
+    </div>
+  </section>
+
+  <section class="container pb-5">
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-3" *ngFor="let categoria of categorias">
+        <article class="card categoria-card h-100 shadow-sm">
+          <img [src]="categoria.imagen" [alt]="categoria.nombre" class="card-img-top">
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5">{{ categoria.nombre }}</h3>
+            <p class="card-text text-muted">{{ categoria.texto }}</p>
+            <a class="btn btn-outline-primary mt-auto" [routerLink]="categoria.ruta">Explorar</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pb-5">
+    <div class="row g-4 align-items-center">
+      <div class="col-12 col-lg-6">
+        <h2 class="titulo-seccion">Qué cambió respecto de Semana 3</h2>
+        <ul class="list-group shadow-sm">
+          <li class="list-group-item">Las páginas HTML se transformaron en componentes.</li>
+          <li class="list-group-item">Los enlaces href se reemplazaron por routerLink.</li>
+          <li class="list-group-item">Los datos de productos están en TypeScript.</li>
+          <li class="list-group-item">La lógica de login, carrito y administración se centralizó en servicios.</li>
+          <li class="list-group-item">Bootstrap se configura una sola vez en angular.json.</li>
+        </ul>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="card formulario-card shadow-sm">
+          <div class="card-body">
+            <h3 class="h5 card-title">Evidencias Angular usadas</h3>
+            <p class="mb-2"><strong>Directivas:</strong> *ngIf, *ngFor, [(ngModel)].</p>
+            <p class="mb-2"><strong>Rutas:</strong> routerLink, router-outlet y /producto/:id.</p>
+            <p class="mb-2"><strong>Comunicación:</strong> ProductCard usa @Input y @Output.</p>
+            <p class="mb-0"><strong>Roles:</strong> cliente y administrador con guard de rutas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

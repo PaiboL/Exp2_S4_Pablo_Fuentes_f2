@@ -1,0 +1,23 @@
+<main class="container py-5">
+  <section class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card formulario-card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="titulo-seccion mb-3">Recuperar contraseña</h1>
+          <p class="text-muted">Simulación FrontEnd de actualización de contraseña.</p>
+          <div class="alert" *ngIf="mensaje" [class.alert-success]="tipoMensaje === 'success'" [class.alert-danger]="tipoMensaje === 'danger'">
+            {{ mensaje }}
+            <ul *ngIf="errores.length" class="mb-0 mt-2"><li *ngFor="let error of errores">{{ error }}</li></ul>
+          </div>
+          <form (ngSubmit)="recuperar()">
+            <div class="mb-3"><label class="form-label" for="correo">Correo</label><input id="correo" name="correo" type="email" class="form-control" [(ngModel)]="correo"></div>
+            <div class="mb-3"><label class="form-label" for="nuevaClave">Nueva contraseña</label><input id="nuevaClave" name="nuevaClave" type="password" class="form-control" [(ngModel)]="nuevaClave"></div>
+            <div class="mb-3"><label class="form-label" for="repetirClave">Repetir contraseña</label><input id="repetirClave" name="repetirClave" type="password" class="form-control" [(ngModel)]="repetirClave"></div>
+            <button class="btn btn-primary" type="submit">Actualizar contraseña</button>
+            <a class="btn btn-link" routerLink="/login">Volver al login</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

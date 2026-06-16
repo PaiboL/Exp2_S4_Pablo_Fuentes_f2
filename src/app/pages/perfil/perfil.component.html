@@ -1,0 +1,25 @@
+<main class="container py-5">
+  <section *ngIf="usuario; else sinUsuario" class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="card formulario-card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="titulo-seccion mb-3">Modificación de perfil</h1>
+          <p class="text-muted">Pantalla privada para actualizar datos básicos del usuario activo.</p>
+          <div class="alert alert-success" *ngIf="mensaje">{{ mensaje }}</div>
+          <form (ngSubmit)="guardar()">
+            <div class="row g-3">
+              <div class="col-12 col-md-6"><label class="form-label" for="nombre">Nombre completo</label><input id="nombre" name="nombre" class="form-control" [(ngModel)]="usuario.nombreCompleto"></div>
+              <div class="col-12 col-md-6"><label class="form-label" for="usuario">Usuario</label><input id="usuario" name="usuario" class="form-control" [(ngModel)]="usuario.nombreUsuario"></div>
+              <div class="col-12 col-md-6"><label class="form-label">Correo</label><input class="form-control" [value]="usuario.correo" disabled></div>
+              <div class="col-12 col-md-6"><label class="form-label">Rol</label><input class="form-control" [value]="usuario.rol" disabled></div>
+              <div class="col-12 col-md-6"><label class="form-label" for="fecha">Fecha de nacimiento</label><input id="fecha" name="fecha" type="date" class="form-control" [(ngModel)]="usuario.fechaNacimiento"></div>
+              <div class="col-12"><label class="form-label" for="direccion">Dirección de despacho</label><input id="direccion" name="direccion" class="form-control" [(ngModel)]="usuario.direccion"></div>
+            </div>
+            <button class="btn btn-primary mt-4" type="submit">Guardar cambios</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <ng-template #sinUsuario><div class="alert alert-warning">No se encontró la sesión del usuario.</div></ng-template>
+</main>
